@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini Agency | Presencia Digital para Negocios Argentinos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #1a1a2e;
+    --azul-medio: #16213e;
+    --acento: #00d4ff;
+    --acento2: #7b61ff;
+    --blanco: #f0f4ff;
+    --gris: #8892a4;
+    --card-bg: rgba(255,255,255,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--azul);
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 6%;
+    background: rgba(26,26,46,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,212,255,0.1);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--acento); }
+
+  nav a {
+    color: var(--gris);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--acento); }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+  .nav-cta {
+    background: var(--acento);
+    color: var(--azul) !important;
+    font-weight: 500 !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 6px;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; color: var(--azul) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 6% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 10%;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,97,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--acento);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--acento);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    margin-top: 1.8rem;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--gris);
+    max-width: 520px;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--acento);
+    color: var(--azul);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--acento);
+    color: var(--acento);
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-item { }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blanco);
+  }
+
+  .stat-num span { color: var(--acento); }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--gris);
+    margin-top: 0.2rem;
+  }
+
+  /* SECTION */
+  section {
+    padding: 6rem 6%;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--acento);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 600px;
+  }
+
+  /* SERVICIOS */
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .servicio-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .servicio-card:hover {
+    border-color: rgba(0,212,255,0.2);
+    transform: translateY(-4px);
+  }
+
+  .servicio-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-desc {
+    font-size: 0.92rem;
+    color: var(--gris);
+    line-height: 1.65;
+  }
+
+  /* COMO FUNCIONA */
+  .como-funciona {
+    background: var(--azul-medio);
+  }
+
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .paso {
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(0,212,255,0.2);
+  }
+
+  .paso-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--acento);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .paso-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .paso-desc {
+    font-size: 0.9rem;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+
+  /* CONTACTO */
+  .contacto {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(123,97,255,0.06));
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .contacto h2 { margin: 0 auto 1rem; text-align: center; }
+
+  .contacto p {
+    color: var(--gris);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .contacto-opciones {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .contacto-item {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.2rem 2rem;
+    font-size: 0.95rem;
+    color: var(--blanco);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .contacto-item:hover {
+    border-color: var(--acento);
+    color: var(--acento);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem 6%;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  footer span { color: var(--acento); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Gemini<span>Agency</span></div>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#contacto" class="nav-cta">Contactanos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">Google Business Profile · Argentina</div>
+  <h1>Tu negocio en Google Maps, <span class="highlight">visible y profesional</span></h1>
+  <p class="hero-sub">Ayudamos a negocios locales argentinos a aparecer en Google Maps, atraer más clientes y construir su reputación online. Sin complicaciones.</p>
+  <div class="hero-ctas">
+    <a href="#contacto" class="btn-primary">Quiero que me contacten</a>
+    <a href="#servicios" class="btn-secondary">Ver servicios</a>
+  </div>
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Negocios verificados con éxito</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">⭐<span> +reseñas</span></div>
+      <div class="stat-label">Estrategia para generar reseñas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48<span>hs</span></div>
+      <div class="stat-label">Tiempo promedio de activación</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-label">Qué hacemos</div>
+  <h2>Todo lo que tu negocio necesita en Google</h2>
+  <div class="servicios-grid">
+
+    <div class="servicio-card">
+      <div class="card-icon">📍</div>
+      <div class="card-title">Alta en Google Maps</div>
+      <p class="card-desc">Creamos y verificamos tu Perfil de Negocio en Google de forma correcta para que aparezcas en el mapa y en las búsquedas locales.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="card-icon">🖼️</div>
+      <div class="card-title">Vidriera digital completa</div>
+      <p class="card-desc">Optimizamos tu perfil con fotos, descripción, servicios, horarios y todo lo que necesita un cliente para elegirte antes que a la competencia.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="card-icon">⭐</div>
+      <div class="card-title">Estrategia de reseñas</div>
+      <p class="card-desc">Te damos las herramientas y los textos para que tus clientes dejen reseñas positivas. Más reseñas = más confianza = más clientes nuevos.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="card-icon">📊</div>
+      <div class="card-title">Mantenimiento mensual</div>
+      <p class="card-desc">Actualizamos tu perfil, respondemos reseñas, publicamos novedades y te reportamos cómo te está encontrando la gente en Google.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="card-icon">📣</div>
+      <div class="card-title">Publicaciones y promociones</div>
+      <p class="card-desc">Publicamos tus ofertas y novedades directamente en tu perfil de Google para que lleguen a quienes ya están buscando lo que ofrecés.</p>
+    </div>
+
+    <div class="servicio-card">
+      <div class="card-icon">💬</div>
+      <div class="card-title">Asesoría personalizada</div>
+      <p class="card-desc">Te explicamos todo en lenguaje simple. Sin tecnicismos, sin contratos complicados. Solo resultados concretos para tu negocio.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" class="como-funciona">
+  <div class="section-label">El proceso</div>
+  <h2>Simple, rápido y sin vueltas</h2>
+  <div class="pasos">
+
+    <div class="paso">
+      <div class="paso-num">Paso 01</div>
+      <div class="paso-title">Nos contactás</div>
+      <p class="paso-desc">Nos contás de tu negocio por WhatsApp o email. Sin compromiso, sin costo por la consulta.</p>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">Paso 02</div>
+      <div class="paso-title">Diagnóstico gratuito</div>
+      <p class="paso-desc">Revisamos si tu negocio ya aparece en Google y cómo podemos mejorarlo. Te mostramos qué está perdiendo hoy.</p>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">Paso 03</div>
+      <div class="paso-title">Activación del perfil</div>
+      <p class="paso-desc">Creamos y verificamos tu perfil. En 48 horas tu negocio está activo y visible en Google Maps.</p>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">Paso 04</div>
+      <div class="paso-title">Optimización y seguimiento</div>
+      <p class="paso-desc">Dejamos todo configurado y, si elegís el plan mensual, nos encargamos de mantener tu presencia activa y creciendo.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+  <div class="section-label">Contacto</div>
+  <h2>¿Hablamos?</h2>
+  <p>Si tu negocio todavía no aparece en Google Maps, estás perdiendo clientes todos los días. Escribinos y arrancamos hoy.</p>
+  <a href="#contacto" class="btn-primary">Contactar por WhatsApp</a>
+  <div class="contacto-opciones" style="margin-top:2rem;">
+    <a href="mailto:contacto@geminiagency.com.ar" class="contacto-item">
+      ✉️ contacto@geminiagency.com.ar
+    </a>
+    <a href="#" class="contacto-item">
+      📍 Argentina · Atención en todo el país
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Gemini Agency</span> · Gestión de Perfiles de Negocio en Google · Argentina</p>
+</footer>
+
+</body>
+</html>
